@@ -1,0 +1,62 @@
+{
+  "name": "center-di",
+  "version": "1.0.0",
+  "description": "Sistema de gestión para Centro de Desarrollo Infantil",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .\"",
+    "dev:client": "cd client && npm run dev",
+    "build:client": "cd client && npm run build",
+    "build": "npm run build:client && set CSC_IDENTITY_AUTO_DISCOVERY=false && electron-builder",
+    "start": "cross-env NODE_ENV=production electron .",
+    "setup": "node server/setup.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "node-sqlite3-wasm": "^0.8.12",
+    "pdfkit": "^0.15.0",
+    "qrcode": "^1.5.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^29.1.0",
+    "electron-builder": "^24.9.1",
+    "electron-packager": "^17.1.2",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "appId": "com.cdi.centerdi",
+    "productName": "CENTER.DI",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "client/dist/**/*",
+      "datos/.gitkeep",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "forceCodeSigning": false,
+      "signingHashAlgorithms": null,
+      "sign": null,
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "CENTER.DI"
+    }
+  }
+}

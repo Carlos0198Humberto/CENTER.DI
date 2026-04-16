@@ -1,0 +1,12 @@
+node_modules/
+client/node_modules/
+dist-electron/
+client/dist/
+datos/beneficiarios/*/
+!datos/beneficiarios/.gitkeep
+*.db
+*.db-shm
+*.db-wal
+.env
+.DS_Store
+thumbs.db
